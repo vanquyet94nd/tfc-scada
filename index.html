@@ -517,14 +517,6 @@
   stroke-dasharray="251.2"
   stroke-dashoffset="188.4" ></path>
  </g> 
- <g transform="translate(20, 260) scale(0.25)">
- <path d="M 20 80 A 40 40 0 1 1 80 80" stroke="#B5B5B5" stroke-width="8" fill="none"></path>
- <text id="pf" x="50" y="60" fill="#000000" font-family="sans-serif"  text-anchor="middle" stroke-width=".26458" xml:space="preserve">text</text>
- <text  x="50" y="85" fill="#000000" font-family="sans-serif"  text-anchor="middle" stroke-width=".26458" xml:space="preserve">cos𝝋⁠</text>
- <path id="%pf" d="M 20 80 A 40 40 0 1 1 80 80" stroke="#1e10d6" stroke-width="8" fill="none"   
-  stroke-dasharray="251.2"
-  stroke-dashoffset="188.4" ></path>
- </g>       
 
 
       </svg>
@@ -1276,12 +1268,6 @@
                  document.getElementById("uc").textContent = current.toString() + " (V)";
                  document.getElementById("%uc").style.strokeDashoffset = 251.2-(200*(current/2000));
                }
-                   if (device[i] == "pf")
-               {
-                 // var current=Number(obj[device[i]]["s"])
-                 document.getElementById("pf").textContent = obj[device[i]]["s"]//current.toString() + "";
-                 //document.getElementById("%pf").style.strokeDashoffset = 251.2-(200*(current/2000));
-               }
 
               }
             }
@@ -1311,7 +1297,7 @@
             
             // if((da.getMonth()+1)<10){obj.month = '0'+(da.getMonth()+1).toString();}
             // else{obj.month = (da.getMonth()+1).toString();}
-            obj.month = "11";
+            obj.month = "12";
             obj.cm = "lenght_total";
             obj.year = "2026";//da.getFullYear().toString();
             var jsonString = JSON.stringify(obj);
@@ -1415,7 +1401,7 @@
             // else{obj.month = (da.getMonth()+1).toString();}
          
 
-            obj.month = "11";
+            obj.month = "12";
             obj.cm = "energy";
             obj.year = "2026";//da.getFullYear().toString();
             var jsonString = JSON.stringify(obj);
@@ -1548,7 +1534,7 @@
           }
     function load_tab5() {
             var obj = new Object();
-            obj.month = "11";
+            obj.month = "12";
             obj.cm = "energy_total";
             obj.year = "2026";//da.getFullYear().toString();
             var jsonString = JSON.stringify(obj);
