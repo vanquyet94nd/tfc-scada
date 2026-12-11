@@ -518,7 +518,27 @@
   stroke-dashoffset="188.4" ></path>
  </g> 
 
-
+ <g transform="translate(20, 260) scale(0.25)">
+ <text id="pf" x="50" y="60" fill="#000000" font-family="sans-serif"  text-anchor="middle" stroke-width=".26458" xml:space="preserve">text</text>
+ </g> 
+ <g transform="translate(45, 260) scale(0.25)">
+ <text id="thi1" x="50" y="60" fill="#000000" font-family="sans-serif"  text-anchor="middle" stroke-width=".26458" xml:space="preserve">text</text>
+ </g> 
+ <g transform="translate(70, 260) scale(0.25)">
+ <text id="thi2" x="50" y="60" fill="#000000" font-family="sans-serif"  text-anchor="middle" stroke-width=".26458" xml:space="preserve">text</text>
+ </g> 
+ <g transform="translate(95, 260) scale(0.25)">
+ <text id="thi3" x="50" y="60" fill="#000000" font-family="sans-serif"  text-anchor="middle" stroke-width=".26458" xml:space="preserve">text</text>
+ </g> 
+  <g transform="translate(120, 260) scale(0.25)">
+ <text id="thdv1" x="50" y="60" fill="#000000" font-family="sans-serif"  text-anchor="middle" stroke-width=".26458" xml:space="preserve">text</text>
+ </g> 
+  <g transform="translate(145, 260) scale(0.25)">
+ <text id="thdv2" x="50" y="60" fill="#000000" font-family="sans-serif"  text-anchor="middle" stroke-width=".26458" xml:space="preserve">text</text>
+ </g> 
+  <g transform="translate(170, 260) scale(0.25)">
+ <text id="thdv3" x="50" y="60" fill="#000000" font-family="sans-serif"  text-anchor="middle" stroke-width=".26458" xml:space="preserve">text</text>
+ </g> 
       </svg>
       
   </div> 
@@ -551,8 +571,14 @@
       
   </div>
   <div id="tab5"style="height:100%; width: 100%;display: flex;">
+    <div>
       <div id="kwh_year" class="chart_class"></div>
       <div id="kwh_month" class="chart_class"></div>
+      </div>
+      <div>
+      <div id="kwh_date" class="chart_class"></div>
+      <div id="kwh_pf" class="chart_class"></div>
+      </div>
   </div>
   
   </div>
@@ -720,7 +746,35 @@
     });
     return svgContent+"</svg>";
     }
-    
+    function creat_chart_pf(width,height,padding,xvalue,yvalue,text)
+    {
+    width=900;
+    height=400;
+    padding=20;
+    const chartWidth = width - padding * 2;
+    const chartHeight = height - (padding * 2.5);
+    const maxVal = 5000000;
+    const barWidth = chartWidth / xvalue.length - (width/100);
+    let svgContent = `<svg width="auto" height="auto" viewBox="0 0 ${width} ${height+10}"  version="1.1"  xmlns="http://www.w3.org/2000/svg">`;
+    svgContent += `<line x1="${padding}" y1="${height - padding}" x2="${width - padding}" y2="${height - padding}" class="axis" />`;
+    svgContent += `<line x1="${padding}" y1="${padding}" x2="${padding}" y2="${height - padding}" class="axis" />`;
+    svgContent +=  "<text x=\""+(width/2)+ "\"y=\""+20+"\" font-size=\"20px\" font-weight=\"bold\" text-anchor=\"middle\">"+text+"</text>";
+    xvalue.forEach((item, index) => {
+        const barH = ((xvalue[index]) / maxVal) * (chartHeight/2);
+        const x = padding + index * (chartWidth / xvalue.length) + 5;
+        const y = height - padding - barH;
+
+       
+        svgContent += `<rect x="${x}" y="${y}" width="${barWidth}" height="${barH}" class="bar" />`;
+        
+        // Nhãn tên (Trục X)
+        svgContent += `<text x="${x + barWidth / 2}" y="${height - padding + 25}"  font-size="20px" text-anchor="middle">${yvalue[index]}</text>`;
+        
+        // Giá trị trên đầu cột
+        svgContent += `<text x="${x + barWidth / 2}" y="${y - 3}" font-size="20px" transform="rotate(-90, ${x + barWidth / 2}, ${y - 5})" text-anchor="start">${(Number)(xvalue[index]).toLocaleString('en-US')}</text>`;
+    });
+    return svgContent+"</svg>";
+    }
     
     function icon_sa(name,tem,status,animation)
     {    
@@ -1231,43 +1285,57 @@
 
                   }
                 }
+                
+                 if (device[i] == "pf")
+               {
+                
+                  document.getElementById("pf").textContent =" pf ="+(obj[device[i]]["s"]).toString();
+                 
+               }
 
                if (device[i] == "ir")
                {
                  var current=Number(obj[device[i]]["s"])
                  document.getElementById("ia").textContent = current.toString() + " (A)";
                  document.getElementById("%ia").style.strokeDashoffset = 251.2-(200*(current/2000));
+                  document.getElementById("thi1").textContent =" thdi1 ="+(obj[device[i]]["sp"]).toString();
                }
                  if (device[i] == "is")
                {
                  var current=Number(obj[device[i]]["s"])
                  document.getElementById("ib").textContent = current.toString() + " (A)";
                  document.getElementById("%ib").style.strokeDashoffset = 251.2-(200*(current/2000));
+                  document.getElementById("thi2").textContent =" thdi2 ="+(obj[device[i]]["sp"]).toString();
                }
                  if (device[i] == "it")
                {
                   var current=Number(obj[device[i]]["s"])
                  document.getElementById("ic").textContent = current.toString() + " (A)";
                  document.getElementById("%ic").style.strokeDashoffset = 251.2-(200*(current/2000));
+                 document.getElementById("thi3").textContent =" thdi3 ="+(obj[device[i]]["sp"]).toString();
                }
             if (device[i] == "ua")
                {
                  var current=Number(obj[device[i]]["s"])
                  document.getElementById("ua").textContent = current.toString() + " (V)";
                  document.getElementById("%ua").style.strokeDashoffset = 251.2-(200*(current/2000));
+                document.getElementById("thdv1").textContent =" thdv1 ="+(obj[device[i]]["sp"]).toString();
                }
                  if (device[i] == "ub")
                {
                  var current=Number(obj[device[i]]["s"])
                  document.getElementById("ub").textContent = current.toString() + " (V)";
                  document.getElementById("%ub").style.strokeDashoffset = 251.2-(200*(current/2000));
+                 document.getElementById("thdv2").textContent =" thdv2 ="+(obj[device[i]]["sp"]).toString();
                }
                  if (device[i] == "uc")
                {
                   var current=Number(obj[device[i]]["s"])
                  document.getElementById("uc").textContent = current.toString() + " (V)";
                  document.getElementById("%uc").style.strokeDashoffset = 251.2-(200*(current/2000));
+                 document.getElementById("thdv3").textContent =" thdv3 ="+(obj[device[i]]["sp"]).toString();
                }
+              
 
               }
             }
@@ -1562,7 +1630,7 @@
                 document.getElementById("kwh_year").innerHTML=creat_chart_kwh_year(1200,150,40,y,x,text);
 
               }
-              if ((Object.keys(obj1).toString()).includes("kwh_month")) {
+            if ((Object.keys(obj1).toString()).includes("kwh_month")) {
                 var x = [];
                 const y = [];
                 clock = Object.keys(obj1["kwh_month"]).sort();
@@ -1578,6 +1646,42 @@
                 kwh_total= text_chart;
                 let text= " điện năng tiêu thụ năm 2026"
                 document.getElementById("kwh_month").innerHTML=creat_chart_kwh_month(1200,150,40,y,x,text);
+
+              }
+            if ((Object.keys(obj1).toString()).includes("kwh_date")) {
+                var x = [];
+                const y = [];
+                clock = Object.keys(obj1["kwh_date"]).sort();
+                text_chart = 0;
+                for (let i = 0; i < clock.length; i++) {
+                  x[i] = clock[i].trim();
+                  let text = obj1["kwh_date"][clock[i]];
+                  y[i]=text;
+                  text_chart = text_chart + Number(text);
+                
+                }
+
+                kwh_total= text_chart;
+                let text= " điện năng tiêu thụ thang "
+                document.getElementById("kwh_date").innerHTML=creat_chart_kwh(1200,150,40,y,x,text);
+
+              }
+            if ((Object.keys(obj1).toString()).includes("pf")) {
+                var x = [];
+                const y = [];
+                clock = Object.keys(obj1["pf"]).sort();
+                text_chart = 0;
+                for (let i = 0; i < clock.length; i++) {
+                  x[i] = clock[i].trim();
+                  let text = obj1["pf"][clock[i]];
+                  y[i]=text;
+                  text_chart = text_chart + Number(text);
+                
+                }
+
+                kwh_total= text_chart;
+                let text= " hệ số công suất"
+                document.getElementById("kwh_pf").innerHTML=creat_chart_pf(1200,150,40,y,x,text);
 
               }
               });
