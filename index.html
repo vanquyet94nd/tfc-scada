@@ -391,6 +391,7 @@
   <text id="t_lk2" x="75.810669" y="174.31975"  style="line-height:1.25" xml:space="preserve"><tspan x="75.810669" y="174.31975" font-size="2.8222px" stroke-width=".14367"> (nk2 )</tspan></text>
 </g>
 
+
  <g fill="none" stroke="#1c1818" stroke-width=".35023">
  <path id="rotate_exin1"d="m382.95 49.486c-0.70619 0.0059-1.4033 0.25247-1.7092 0.74539-0.80507 1.2972 0.84465 3 1.5078 4.1887a0.57441 0.57448 0 0 0-0.0381 0.06999c-0.53814 0.02222-1.6495 0.04741-2.2482-0.0897-0.77889-0.17828-1.1904-1.6234-1.8129-1.1224-0.89041 0.71654-0.87771 2.8386 0.0933 3.4415 1.2971 0.8052 2.9996-0.84479 4.1882-1.508a0.57441 0.57448 0 0 0 0.0699 0.03743c0.0222 0.53821 0.0475 1.6498-0.0895 2.2485-0.17825 0.77899-1.6232 1.1911-1.1222 1.8137 0.71645 0.89052 2.8377 0.87782 3.4403-0.09339 0.80497-1.2971-0.84385-3.0001-1.5072-4.1887a0.57441 0.57448 0 0 0 0.0369-0.07057c0.53792-0.02222 1.6499-0.04741 2.2488 0.08959 0.77888 0.17827 1.1904 1.624 1.8129 1.123 0.8904-0.71654 0.8777-2.8386-0.0933-3.4415-1.2969-0.80507-2.999 0.84396-4.1876 1.5074a0.57441 0.57448 0 0 0-0.0705-0.03743c-0.0222-0.5384-0.0473-1.65 0.0895-2.2485 0.17825-0.77898 1.6232-1.1905 1.1222-1.8131-0.34702-0.43135-1.0234-0.65082-1.6975-0.65206-0.0107-2.5e-5 -0.0226-9.5e-5 -0.0338 0zm0.28486 4.9807a0.25757 0.2576 0 0 1 0.25785 0.25788 0.25757 0.2576 0 0 1-0.25785 0.25726 0.25757 0.2576 0 0 1-0.25723-0.25726 0.25757 0.2576 0 0 1 0.25723-0.25788z"/>
  <path id="icon_exin1" d="m389.33 54.834a6.4757 6.4757 0 0 1-6.4757 6.4757 6.4757 6.4757 0 0 1-6.4757-6.4757 6.4757 6.4757 0 0 1 6.4757-6.4757 6.4757 6.4757 0 0 1 6.4757 6.4757zm-9.6242-8.4569a9.066 9.066 0 0 1 10.51 2.5533 9.066 9.066 0 0 1 0.58569 10.8 9.066 9.066 0 0 1-10.173 3.6749 9.066 9.066 0 0 1-6.4519-8.6809m15.424 6.4262 2.5139 8.7449m-17.847-1e-6h17.847m-15.333-8.7449-2.5139 8.7449m5.4326-20.632c2.6e-4 -13.354 0-40.063 0-40.063m-5.5861 45.483c2.6e-4 -15.16 0-45.482 0-45.482m2.7778-4.6412c1.5768 1.2546 3.1539 2.509 4.7312 3.7631m-4.7312-3.7631c-1.5768 1.2546-3.1539 2.509-4.7312 3.7631" />
@@ -1177,8 +1178,9 @@
                 }
 
                 if (device[i] == "khi_nen_1") {
-                  let curre = obj[device[i]]["l"].split(",");
-                  document.getElementById("mpa1").textContent = obj[device[i]]["sp"] + " Mpa";
+                  let curre = obj[device[i]]["t"].split(",");
+                  document.getElementById("mpa1").textContent = obj[device[i]]["sp"] + " Mpa  " + curre[0] + "(h)  "+curre[1] + "(h)";
+                  curre = obj[device[i]]["l"].split(",");
                   document.getElementById("a1").textContent = curre[0] + " (A)";
                   document.getElementById("b1").textContent = curre[1] + " (A)";
                   document.getElementById("c1").textContent = curre[2] + " (A)";
@@ -1193,8 +1195,9 @@
                 }
 
                 if (device[i] == "khi_nen_2") {
-                  let curre = obj[device[i]]["l"].split(",");
-                  document.getElementById("mpa2").textContent = obj[device[i]]["sp"] + " Mpa";
+                  let curre = obj[device[i]]["t"].split(",");
+                  document.getElementById("mpa2").textContent = obj[device[i]]["sp"] + " Mpa  " + curre[0] + "(h)  "+curre[1] + "(h)";
+                  curre = obj[device[i]]["l"].split(",");
                   document.getElementById("a2").textContent = curre[0] + " (A)";
                   document.getElementById("b2").textContent = curre[1] + " (A)";
                   document.getElementById("c2").textContent = curre[2] + " (A)";
@@ -1602,7 +1605,7 @@
           }
     function load_tab5() {
             var obj = new Object();
-            obj.month = "12";
+            obj.month = "09";
             obj.cm = "energy_total";
             obj.year = "2026";//da.getFullYear().toString();
             var jsonString = JSON.stringify(obj);
